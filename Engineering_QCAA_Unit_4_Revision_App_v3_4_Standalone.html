@@ -765,6 +765,20 @@ function mergeLegacyList(target,source,key,valid){
  }
  return changed;
 }
+// Older question IDs can still appear in backups and in saves already copied by v3.4.
+// Keep both originals for export. Only the current bank ID counts towards progress.
+function linkLegacyQuestions(){
+ let changed=false;
+ for(const records of [state.progress,state.notes]){
+  if(!carryObject(records))continue;
+  for(const [oldId,currentId] of Object.entries(CFG.legacyAliases||{})){
+   if(!Object.hasOwn(records,oldId)||!carryObject(records[oldId])||Object.hasOwn(records,currentId))continue;
+   records[currentId]={...records[oldId]};
+   changed=true;
+  }
+ }
+ return changed;
+}
 function mergeLegacyProgress(legacy){
  let changed=false;
  for(const key of ['progress','notes','cuResponses'])changed=mergeLegacyMap(state[key],legacy[key])||changed;
@@ -772,19 +786,21 @@ function mergeLegacyProgress(legacy){
  changed=mergeLegacyList(state.cuHistory,legacy.cuHistory,x=>x.code,x=>typeof x.code==='string')||changed;
  const examChanged=mergeLegacyList(state.examHistory,legacy.examHistory,x=>x.id,x=>typeof x.id==='string'&&x.status==='submitted'&&!x.eaCode&&Array.isArray(x.questionIds)&&carryObject(x.responses));
  if(examChanged)state.examHistory.sort((a,b)=>(a?.submittedAt||0)-(b?.submittedAt||0));
- return changed||examChanged;
+ return linkLegacyQuestions()||changed||examChanged;
 }
 function legacyLocalProgress(){
  const legacy=loadJson(LEGACY_STORE,null);
  return carryObject(legacy)&&legacy.schema===3?legacy:null;
 }
 function carryLegacyOnOpen(){
- if(!canAutoCarry||state.legacyProgressChecked)return;
- const legacy=legacyLocalProgress();
- if(!legacy)return;
- mergeLegacyProgress(legacy);
- state.legacyProgressChecked=true;
- save();
+ if(!canAutoCarry)return;
+ const repaired=linkLegacyQuestions();
+ const legacy=state.legacyProgressChecked?null:legacyLocalProgress();
+ if(legacy){
+  mergeLegacyProgress(legacy);
+  state.legacyProgressChecked=true;
+ }
+ if(legacy||repaired)save();
 }
 function carryLegacyManually(){
  if(!canAutoCarry)return toast('Current progress could not be read. No saved work was replaced.');
@@ -952,7 +968,7 @@ function importProgressFile(file){if(!file)return;file.text().then(raw=>{let dat
  const changed=mergeLegacyProgress(data);
  save();refreshProgress();renderPractice();renderDetailedProgress();
  return toast(changed?'Older progress added. Existing v3.4 work kept.':'No additional older progress to add');
-}if(!confirm('Import this backup and replace the current local progress for this unit?'))return;state.progress=data.progress&&typeof data.progress==='object'?data.progress:{};state.notes=data.notes&&typeof data.notes==='object'?data.notes:{};state.examHistory=Array.isArray(data.examHistory)?data.examHistory:[];state.savedSets=Array.isArray(data.savedSets)?data.savedSets:[];state.cuResponses=data.cuResponses&&typeof data.cuResponses==='object'?data.cuResponses:{};state.cuHistory=Array.isArray(data.cuHistory)?data.cuHistory:[];state.mastery=data.mastery&&data.mastery.version===1?data.mastery:amBlank();amData();state.activeExam=null;save();refreshProgress();renderPractice();renderDetailedProgress();toast('v3 backup restored')}).catch(()=>toast('Could not read that backup'))}
+}if(!confirm('Import this backup and replace the current local progress for this unit?'))return;state.progress=data.progress&&typeof data.progress==='object'?data.progress:{};state.notes=data.notes&&typeof data.notes==='object'?data.notes:{};state.examHistory=Array.isArray(data.examHistory)?data.examHistory:[];state.savedSets=Array.isArray(data.savedSets)?data.savedSets:[];state.cuResponses=data.cuResponses&&typeof data.cuResponses==='object'?data.cuResponses:{};state.cuHistory=Array.isArray(data.cuHistory)?data.cuHistory:[];state.mastery=data.mastery&&data.mastery.version===1?data.mastery:amBlank();amData();linkLegacyQuestions();state.activeExam=null;save();refreshProgress();renderPractice();renderDetailedProgress();toast('v3 backup restored')}).catch(()=>toast('Could not read that backup'))}
 function resetProgress(){if(!confirm('Reset all saved progress, mastery evidence, adaptive sessions, student drafts and exam history for this unit in this browser? This cannot be undone unless you have a backup.'))return;state.legacyProgressChecked=true;state.progress={};state.notes={};state.examHistory=[];state.activeExam=null;state.savedSets=[];state.cuResponses={};state.cuHistory=[];state.mastery=amBlank();save();refreshProgress();renderPractice();renderDetailedProgress();toast('Local v3 progress reset')}
 // COMPLEX PRACTICE: real migrated Engineering CU generator, plus applied bank questions.
 function renderComplex(preserveQuestion=false){
@@ -1233,11 +1249,16 @@ function submitExam(auto=false){const e=state.activeExam;if(!e)return;if(!eaHydr
 }
 function formatResponse(q,r){if(q.type==='mc')return Number.isInteger(r.option)?String.fromCharCode(65+r.option)+'. '+(q.choices?.[r.option]||''):'(not attempted)';if(q.type==='numeric')return (q.answers||[]).map((a,i)=>a.label+': '+(r.numerics?.[i]??'(blank)')+' '+(a.unit||'')).join('\n')+'\nWorking / written response:\n'+String(r.draft||'(no working supplied)');return String(r.draft||'(no response)')}
 function renderLegacyExamReview(){const e=examReviewRecord;if(!e)return;
+ // A v3.1 calculation was answered in a text box. Never grade missing v3.4 fields as wrong.
+ const reviewQuestion=id=>{
+  const q=IDMAP.get(id);
+  return q?.type==='numeric'&&!carryObject(e.responses[id]?.numerics)?{...q,type:'written'}:q;
+ };
  const mc=e.questionIds.map(id=>[IDMAP.get(id),e.responses[id]||{}]).filter(([q])=>q?.type==='mc'&&Number.isInteger(q.correctIndex));
- const mcCorrect=mc.filter(([q,r])=>r.option===q.correctIndex).length;const numerical=e.questionIds.flatMap(id=>numericCheck(IDMAP.get(id)||{},e.responses[id]||{})||[]);
- $('exam-review-summary').innerHTML=`<div class="exam-review-mark">${e.answered} of ${e.questionIds.length} questions answered · Paper ${escapeHTML(e.paper)}${e.assisted?' · Assisted':''}${e.autoSubmitted?' · Time expired':''}</div>${mc.length?`<p><strong>Multiple-choice result: ${mcCorrect}/${mc.length}</strong>. This is only the automatically checked section, not an overall exam score.</p>`:''}<p class="muted">This review uses the current question bank. If a question or marking guide changed, view the original result in <a href="Engineering_QCAA_Unit_4_Revision_App_v3_1_Standalone.html" target="_blank" rel="noopener">Unit 4 v3.1</a>. Numerical checks show final values, not marks for working.</p>`;
+ const mcCorrect=mc.filter(([q,r])=>r.option===q.correctIndex).length;const numerical=e.questionIds.flatMap(id=>numericCheck(reviewQuestion(id)||{},e.responses[id]||{})||[]);
+ $('exam-review-summary').innerHTML=`<div class="exam-review-mark">${e.answered} of ${e.questionIds.length} questions answered · Paper ${escapeHTML(e.paper)}${e.assisted?' · Assisted':''}${e.autoSubmitted?' · Time expired':''}</div>${mc.length?`<p><strong>Multiple-choice result: ${mcCorrect}/${mc.length}</strong>. This is only the automatically checked section, not an overall exam score.</p>`:''}<p class="muted">This review uses the current question bank. If a question or marking guide changed, view the original result in <a href="Engineering_QCAA_Unit_4_Revision_App_v3_1_Standalone.html" target="_blank" rel="noopener">Unit 4 v3.1</a>. Check written calculations against the guide. Automatic numerical checks apply only to answers entered in number fields.</p>`;
  if(numerical.length)$('exam-review-summary').insertAdjacentHTML('beforeend','<p><strong>Numerical final values: '+numerical.filter(Boolean).length+'/'+numerical.length+'</strong> correct; this is not an exam mark. Review working and written answers manually.</p>');
- $('exam-review-items').innerHTML=e.questionIds.map((id,i)=>{const q=IDMAP.get(id),r=e.responses[id]||{},n=numericCheck(q||{},r),mc=q?.type==='mc'&&Number.isInteger(q.correctIndex);return `<article class="review-item"><strong>Question ${examNumber(e,i)}: ${escapeHTML(q?.familyTitle||id)}</strong><blockquote>${escapeHTML(q?.question||'')}</blockquote><p><b>Student response:</b> ${escapeHTML(formatResponse(q||{},r))}</p>${mc?`<p><b>MC answer:</b> ${String.fromCharCode(65+q.correctIndex)} — ${escapeHTML(q.choices?.[q.correctIndex]||'')} ${r.option===q.correctIndex?'(correct)':'(review)'}</p>`:''}${n?`<p><b>Numerical check:</b> ${n.filter(Boolean).length}/${n.length} results match the indicative value (method not marked).</p>`:''}<div class="answer-guide"><b>Indicative guide:</b><p>${escapeHTML(q?.guide||'No guide provided')}</p></div></article>`}).join('');
+ $('exam-review-items').innerHTML=e.questionIds.map((id,i)=>{const q=reviewQuestion(id),r=e.responses[id]||{},n=numericCheck(q||{},r),mc=q?.type==='mc'&&Number.isInteger(q.correctIndex);return `<article class="review-item"><strong>Question ${examNumber(e,i)}: ${escapeHTML(q?.familyTitle||id)}</strong><blockquote>${escapeHTML(q?.question||'')}</blockquote><p><b>Student response:</b> ${escapeHTML(formatResponse(q||{},r))}</p>${mc?`<p><b>MC answer:</b> ${String.fromCharCode(65+q.correctIndex)} — ${escapeHTML(q.choices?.[q.correctIndex]||'')} ${r.option===q.correctIndex?'(correct)':'(review)'}</p>`:''}${n?`<p><b>Numerical check:</b> ${n.filter(Boolean).length}/${n.length} results match the indicative value (method not marked).</p>`:''}<div class="answer-guide"><b>Indicative guide:</b><p>${escapeHTML(q?.guide||'No guide provided')}</p></div></article>`}).join('');
 }
 function startFreshExamSetup(){examReviewRecord=null;examInWorkspace=false;openScreen('exam')}
 // GUIDED STUDY SKILLS: shared framework with subject-specific examples.
