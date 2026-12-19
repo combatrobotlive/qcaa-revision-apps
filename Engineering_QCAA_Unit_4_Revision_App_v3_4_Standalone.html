@@ -211,7 +211,7 @@
     <section class="screen hidden" id="screen-exam" aria-labelledby="exam-heading">
       <div id="exam-setup"><div class="screen-title"><div><span class="eyebrow">FOCUSED REHEARSAL</span><h1 id="exam-heading">Seeded EA simulator</h1><p class="subheading" id="exam-intro">Original questions from this unit, under timed practice conditions.</p></div><span class="count-badge">Practice, not an official QCAA exam</span></div>
         <section class="content-card exam-setup-card"><div class="card-section-head"><h2>Set up your practice exam</h2></div><div class="exam-setup-fields"><div><label for="exam-preset">Exam section / practice length</label><select id="exam-preset"></select></div><div><label for="exam-version">Reproducible paper code</label><div class="ea-code-row"><input type="text" id="exam-version" autocomplete="off" spellcheck="false" aria-describedby="ea-code-status"/><button type="button" class="btn secondary" id="ea-load-code">Load</button><button type="button" class="btn secondary" id="ea-copy-code">Copy</button><button type="button" class="btn primary" id="ea-new-seed">New seed</button></div><p id="ea-code-status" class="ea-code-status" aria-live="polite"></p></div></div><div id="exam-paper-outline" class="exam-paper-outline"></div><div class="info-strip"><strong>Exam conditions</strong><p id="exam-setup-note">The sidebar becomes an exam navigator. You can skip, flag, return and revise answers before submitting. Marking guides remain hidden until submission.</p></div><div class="action-row"><button id="exam-start" class="btn primary" type="button">Start practice exam</button><button id="exam-resume" class="btn secondary hidden" type="button">Resume active exam</button><button id="ea-print-student" class="btn secondary" type="button">Print student paper</button><button id="ea-print-guide" class="btn secondary" type="button">Print teacher guide</button></div><div class="info-strip hidden" id="ea-active-lock"></div><button type="button" class="btn danger small hidden" id="ea-discard">Discard active exam</button></section>
-        <section class="content-card"><div class="card-section-head"><h2>Previous attempts</h2></div><div id="exam-history" class="history-list"></div></section>
+        <p id="legacy-exam-help" class="muted hidden">An unfinished v3.1 mock stays in the old app. <a href="Engineering_QCAA_Unit_4_Revision_App_v3_1_Standalone.html" target="_blank" rel="noopener">Open Unit 4 v3.1</a> to finish it. Then use Teacher tools → Bring over v3.1 progress.</p><section class="content-card"><div class="card-section-head"><h2>Previous attempts</h2></div><div id="exam-history" class="history-list"></div></section>
       </div>
       <div id="exam-active" class="hidden"><div class="exam-statusbar"><div><span class="eyebrow">SIMULATED EXAM</span><h1 id="exam-active-title">Paper A</h1><p id="exam-phase" class="muted">Working time</p></div><div class="exam-clock"><output id="exam-clock" aria-live="off">00:00</output><small id="exam-clock-label">remaining</small></div></div>
         <div class="exam-top-actions"><button id="exam-setup-return" type="button" class="btn tertiary small">Save & return to setup</button><button id="exam-flag" type="button" class="btn tertiary small">⚑ Flag question</button><button id="exam-submit" type="button" class="btn danger small">Submit and finish</button></div>
@@ -332,7 +332,7 @@
     <section class="screen hidden" id="screen-teacher" aria-labelledby="teacher-heading"><div class="screen-title"><div><span class="eyebrow">TEACHER TOOLS</span><h1 id="teacher-heading">Build, share and personalise</h1><p class="subheading">Printable sets, question-bank diagnostics and offline school-customised downloads.</p></div></div>
       <div class="teacher-grid"><section class="content-card"><div class="card-section-head"><h2>Practice set builder</h2><span class="little-badge">Current filters</span></div><label for="teacher-set-name">Set name</label><input id="teacher-set-name" value="Unit 4 revision set"><div class="teacher-controls"><div><label for="teacher-count">Number of questions</label><input id="teacher-count" type="number" min="1" max="60" value="10"></div><button id="teacher-generate" type="button" class="btn primary">Build filtered set</button></div><div><label for="teacher-add-id">Add an exact question ID</label><div class="inline-input"><input id="teacher-add-id" placeholder="e.g. 167B"><button id="teacher-add-question" class="btn secondary" type="button">Add</button></div></div><div id="teacher-builder-list" class="builder-list"></div><div class="action-row"><button id="teacher-open-set" class="btn secondary" type="button">Open as student</button><button id="teacher-print" class="btn secondary" type="button">Print set</button><button id="teacher-answers" class="btn secondary" type="button">Marking guides (.txt)</button><button id="teacher-copy" class="btn tertiary" type="button">Copy IDs</button><button id="teacher-clear" class="btn tertiary" type="button">Clear</button></div></section>
       <section class="content-card"><div class="card-section-head"><h2>School customisation</h2><span class="little-badge">Offline HTML</span></div><p class="muted">Optional school branding changes the header and colours. The original creator credit in the disclaimer and metadata is preserved.</p><label for="brand-school">School name</label><input id="brand-school" placeholder="e.g. Example State High School" maxlength="100"><label for="brand-logo">School logo (PNG, JPG or WebP)</label><input id="brand-logo" type="file" accept="image/png,image/jpeg,image/webp"><div class="action-row"><button id="brand-remove-logo" class="btn tertiary small" type="button">Remove logo</button><span class="muted micro">Maximum 350 KB; stored inside downloaded HTML</span></div><label for="brand-colour">Colour scheme</label><select id="brand-colour"><option value="original">Original teal/navy</option><option value="blue">School blue</option><option value="green">Forest green</option><option value="red">Maroon/red</option><option value="purple">Purple</option></select><div id="branding-preview" class="branding-preview"></div><button id="save-brand" class="btn secondary" type="button">Save appearance on this device</button><button id="download-branded" class="btn primary full" type="button">↓ Download customised app</button><p class="micro muted">The exported HTML runs offline. It does not contain student work, analytics, passwords or network tracking.</p></section>
-      <section class="content-card"><div class="card-section-head"><h2>Progress and backups</h2></div><p class="muted">Back up question ratings and drafts before clearing browser data or changing devices. Downloading an app does not export student work.</p><div class="action-row"><button id="teacher-progress-export" class="btn secondary" type="button">Export progress (.json)</button><label for="teacher-progress-import" class="file-label btn secondary">Import v3 backup</label><input id="teacher-progress-import" type="file" accept=".json,application/json" class="visually-hidden"><button id="teacher-progress-reset" class="btn danger" type="button">Reset progress</button></div><div id="progress-detail" class="progress-detail"></div></section>
+      <section class="content-card"><div class="card-section-head"><h2>Progress and backups</h2></div><p class="muted">Back up question ratings and drafts before clearing browser data or changing devices. Downloading an app does not export student work.</p><div class="action-row"><button id="teacher-progress-export" class="btn secondary" type="button">Export progress (.json)</button><label for="teacher-progress-import" class="file-label btn secondary">Import v3 backup</label><input id="teacher-progress-import" type="file" accept=".json,application/json" class="visually-hidden"><button id="teacher-progress-reset" class="btn danger" type="button">Reset progress</button></div><div id="progress-detail" class="progress-detail"></div><p id="legacy-progress-help" class="muted hidden">Unit 4 v3.1 and v3.4 save separately. Add any newly completed v3.1 work without replacing your v3.4 records. For an unfinished v3.1 mock, <a href="Engineering_QCAA_Unit_4_Revision_App_v3_1_Standalone.html" target="_blank" rel="noopener">return to v3.1</a> in this browser and finish it there.</p><button id="legacy-progress-carry" type="button" class="btn secondary hidden">Bring over v3.1 progress</button></section>
       <section class="content-card"><div class="card-section-head"><h2>Bank diagnostics</h2></div><p class="muted">Validate question identifiers, syllabus metadata, prompts and response types before publishing each unit.</p><button id="teacher-run-check" class="btn secondary" type="button">Run checks</button><div id="diagnostic-output" class="diagnostic-output"></div><div class="info-strip"><strong>Teacher mode is not password protected.</strong><p>These tools are provided for convenient class preparation. Do not put confidential assessment content or student records into this standalone file.</p></div></section></div>
     </section>
     <section class="content-card general-footer" id="general-footer"><div class="footer-grid"><div><h3>Disclaimer</h3><p id="footer-disclaimer"></p><p class="creator-credit" id="creator-credit">Created by Daniel Kerrison, Southport State High School, with AI-assisted development by ChattyJeeps (ChatGPT by OpenAI).</p></div><div><h3>Syllabus</h3><p id="footer-syllabus"></p></div><div><h3>Previous QCAA exams</h3><p id="footer-exams"></p></div><div><h3>References</h3><div id="footer-references"></div></div></div><div class="footer-bottom"><span id="footer-version">Engineering pilot v3.4</span><span id="footer-privacy">Free educational use with attribution • student work stays local</span></div></section>
@@ -717,6 +717,7 @@ for(const [oldId,newId] of Object.entries(CFG.legacyAliases||{})){const q=IDMAP.
 const CU=typeof window!=='undefined'?window.CU_SCENARIOS_V23:null;
 const APP_ID=String(CFG.slug||CFG.subject||'subject').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'-u'+CFG.unit;
 const STORE='qcaa.v3.3.'+APP_ID+'.progress';
+const LEGACY_STORE='qcaa.v3.'+APP_ID+'.progress';
 const BRAND_STORE='qcaa.v3.3.'+APP_ID+'.branding';
 const MAX_LOGO_BYTES=350000;
 const baseBrand={school:'',theme:'original',logo:''};
@@ -735,7 +736,65 @@ function removeStore(key){delete memory[key];try{localStorage.removeItem(key)}ca
 const loadJson=(key,fallback)=>{try{return JSON.parse(readStore(key)||'null')??fallback}catch(e){return fallback}};
 let embeddedBrand={...baseBrand};try{embeddedBrand={...baseBrand,...JSON.parse($('brand-content').textContent)}}catch(e){}
 let brand={...embeddedBrand,...(loadJson(BRAND_STORE,{})||{})};
-let state=loadJson(STORE,{})||{};
+const rawProgress=readStore(STORE);
+let state={};
+let canAutoCarry=rawProgress===null;
+if(rawProgress!==null){try{
+ const parsed=JSON.parse(rawProgress);
+ if(carryObject(parsed)){state=parsed;canAutoCarry=true}
+}catch(e){}}
+function carryObject(value){return value!==null&&typeof value==='object'&&!Array.isArray(value)}
+function mergeLegacyMap(target,source){
+ if(!carryObject(target)||!carryObject(source))return false;
+ let changed=false;
+ for(const [key,value] of Object.entries(source)){
+  if(['__proto__','prototype','constructor'].includes(key)||!carryObject(value)||Object.hasOwn(target,key))continue;
+  target[key]=value;changed=true;
+ }
+ return changed;
+}
+function mergeLegacyList(target,source,key,valid){
+ if(!Array.isArray(source))return false;
+ const known=new Set(target.filter(carryObject).map(key));
+ let changed=false;
+ for(const item of source){
+  if(!carryObject(item)||!valid(item))continue;
+  const id=key(item);
+  if(!id||known.has(id))continue;
+  known.add(id);target.push(item);changed=true;
+ }
+ return changed;
+}
+function mergeLegacyProgress(legacy){
+ let changed=false;
+ for(const key of ['progress','notes','cuResponses'])changed=mergeLegacyMap(state[key],legacy[key])||changed;
+ changed=mergeLegacyList(state.savedSets,legacy.savedSets,x=>JSON.stringify(x),()=>true)||changed;
+ changed=mergeLegacyList(state.cuHistory,legacy.cuHistory,x=>x.code,x=>typeof x.code==='string')||changed;
+ const examChanged=mergeLegacyList(state.examHistory,legacy.examHistory,x=>x.id,x=>typeof x.id==='string'&&x.status==='submitted'&&!x.eaCode&&Array.isArray(x.questionIds)&&carryObject(x.responses));
+ if(examChanged)state.examHistory.sort((a,b)=>(a?.submittedAt||0)-(b?.submittedAt||0));
+ return changed||examChanged;
+}
+function legacyLocalProgress(){
+ const legacy=loadJson(LEGACY_STORE,null);
+ return carryObject(legacy)&&legacy.schema===3?legacy:null;
+}
+function carryLegacyOnOpen(){
+ if(!canAutoCarry||state.legacyProgressChecked)return;
+ const legacy=legacyLocalProgress();
+ if(!legacy)return;
+ mergeLegacyProgress(legacy);
+ state.legacyProgressChecked=true;
+ save();
+}
+function carryLegacyManually(){
+ if(!canAutoCarry)return toast('Current progress could not be read. No saved work was replaced.');
+ const legacy=legacyLocalProgress();
+ if(!legacy)return toast('No v3.1 Unit 4 progress found in this browser');
+ const changed=mergeLegacyProgress(legacy);
+ state.legacyProgressChecked=true;
+ save();refreshProgress();renderPractice();renderDetailedProgress();
+ toast(changed?'v3.1 progress added. Existing v3.4 work kept.':'No additional v3.1 progress to add');
+}
 if(!state||typeof state!=='object'||Array.isArray(state))state={};
 state.schema=3;state.progress=state.progress&&typeof state.progress==='object'?state.progress:{};
 state.notes=state.notes&&typeof state.notes==='object'?state.notes:{};
@@ -887,8 +946,14 @@ function downloadText(text,filename,type='text/plain;charset=utf-8'){
 }
 async function copyText(text){try{await navigator.clipboard.writeText(text);toast('Copied to clipboard')}catch(e){try{const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();toast('Copied to clipboard')}catch(e2){toast('Clipboard unavailable — use the export button instead')}}}
 function progressBackup(){const backup={format:'qcaa-revision-v3-progress',appId:APP_ID,version:3,date:new Date().toISOString(),progress:state.progress,notes:state.notes,examHistory:state.examHistory,savedSets:state.savedSets,cuResponses:state.cuResponses,cuHistory:state.cuHistory,mastery:amData()};downloadText(JSON.stringify(backup,null,2),`${safeFile(CFG.slug)}_U${CFG.unit}_progress_backup.json`,'application/json')}
-function importProgressFile(file){if(!file)return;file.text().then(raw=>{let data;try{data=JSON.parse(raw)}catch(e){return toast('That file is not valid JSON')};if(data.format!=='qcaa-revision-v3-progress'||data.appId!==APP_ID)return toast('Backup is not for this subject and unit');if(!confirm('Import this backup and replace the current local progress for this unit?'))return;state.progress=data.progress&&typeof data.progress==='object'?data.progress:{};state.notes=data.notes&&typeof data.notes==='object'?data.notes:{};state.examHistory=Array.isArray(data.examHistory)?data.examHistory:[];state.savedSets=Array.isArray(data.savedSets)?data.savedSets:[];state.cuResponses=data.cuResponses&&typeof data.cuResponses==='object'?data.cuResponses:{};state.cuHistory=Array.isArray(data.cuHistory)?data.cuHistory:[];state.mastery=data.mastery&&data.mastery.version===1?data.mastery:amBlank();amData();state.activeExam=null;save();refreshProgress();renderPractice();renderDetailedProgress();toast('v3 backup restored')}).catch(()=>toast('Could not read that backup'))}
-function resetProgress(){if(!confirm('Reset all saved progress, mastery evidence, adaptive sessions, student drafts and exam history for this unit in this browser? This cannot be undone unless you have a backup.'))return;state.progress={};state.notes={};state.examHistory=[];state.activeExam=null;state.savedSets=[];state.cuResponses={};state.cuHistory=[];state.mastery=amBlank();save();refreshProgress();renderPractice();renderDetailedProgress();toast('Local v3 progress reset')}
+function importProgressFile(file){if(!file)return;file.text().then(raw=>{let data;try{data=JSON.parse(raw)}catch(e){return toast('That file is not valid JSON')};if(!carryObject(data)||data.format!=='qcaa-revision-v3-progress'||data.appId!==APP_ID)return toast('Backup is not for this subject and unit');if(!Object.hasOwn(data,'mastery')){
+ if(!canAutoCarry)return toast('Current progress could not be read. No saved work was replaced.');
+ if(!confirm('Add saved practice and completed exams from this older backup? Existing v3.4 records will be kept.'))return;
+ const changed=mergeLegacyProgress(data);
+ save();refreshProgress();renderPractice();renderDetailedProgress();
+ return toast(changed?'Older progress added. Existing v3.4 work kept.':'No additional older progress to add');
+}if(!confirm('Import this backup and replace the current local progress for this unit?'))return;state.progress=data.progress&&typeof data.progress==='object'?data.progress:{};state.notes=data.notes&&typeof data.notes==='object'?data.notes:{};state.examHistory=Array.isArray(data.examHistory)?data.examHistory:[];state.savedSets=Array.isArray(data.savedSets)?data.savedSets:[];state.cuResponses=data.cuResponses&&typeof data.cuResponses==='object'?data.cuResponses:{};state.cuHistory=Array.isArray(data.cuHistory)?data.cuHistory:[];state.mastery=data.mastery&&data.mastery.version===1?data.mastery:amBlank();amData();state.activeExam=null;save();refreshProgress();renderPractice();renderDetailedProgress();toast('v3 backup restored')}).catch(()=>toast('Could not read that backup'))}
+function resetProgress(){if(!confirm('Reset all saved progress, mastery evidence, adaptive sessions, student drafts and exam history for this unit in this browser? This cannot be undone unless you have a backup.'))return;state.legacyProgressChecked=true;state.progress={};state.notes={};state.examHistory=[];state.activeExam=null;state.savedSets=[];state.cuResponses={};state.cuHistory=[];state.mastery=amBlank();save();refreshProgress();renderPractice();renderDetailedProgress();toast('Local v3 progress reset')}
 // COMPLEX PRACTICE: real migrated Engineering CU generator, plus applied bank questions.
 function renderComplex(preserveQuestion=false){
  const pool=BANK.filter(isComplexQuestion), unattempted=pool.filter(q=>!getProgress(q.id).rating);
@@ -1024,7 +1089,7 @@ function renderExamOutline(){
  root.innerHTML='<div class="ea-blueprint-head"><div><h3>Paper blueprint</h3><p>'+a.count+' questions · '+a.marks+' marks · '+(full?'5 min perusal + 120 min working':'5 min perusal + '+(eaDraft.mode==='A'?20:50)+' min working')+'</p></div><span class="ea-blueprint-status">✓ '+(full?'Blueprint passed':'Section blueprint passed')+'</span></div><div class="exam-outline-grid">'+['A','B','C'].filter(k=>a.sections[k].count).map(k=>'<div class="exam-outline-item"><strong>'+labels[k]+'</strong><span>'+a.sections[k].count+' questions · '+a.sections[k].marks+' marks</span></div>').join('')+'</div><div class="ea-coverage"><div><h4>Mark demand</h4><div class="ea-focus-bar" role="img" aria-label="'+['SF','CF','CU'].map(k=>EA.focusLabels[k]+' '+a.focus[k]+' marks').join(', ')+'">'+['SF','CF','CU'].filter(k=>a.focus[k]).map(k=>'<span class="ea-focus-'+k+'" style="width:'+a.focus[k]/a.marks*100+'%"></span>').join('')+'</div><div class="ea-legend">'+['SF','CF','CU'].map(k=>'<span><i class="ea-focus-'+k+'"></i>'+EA.focusLabels[k]+' <strong>'+a.focus[k]+' ('+(a.focus[k]/a.marks*100).toFixed(1)+'%)</strong></span>').join('')+'</div></div><div><h4>Unit 4 breadth</h4><div class="ea-topic-marks">'+[1,2,3].map(k=>'<div><span>'+escapeHTML(EA.topicLabels[k])+'</span><strong>'+a.topics[k]+' marks</strong></div>').join('')+'</div><p class="micro muted">Objective evidence: '+a.objectives.join(', ')+'. '+(full?'All three topics covered.':'Full-paper topic coverage applies to the full exam.')+'</p></div></div><p class="micro muted">'+(full?'Practice allocation: 46 SF, 15 CF, 16 CU (within ±2 percentage points of the official 60/20/20 specification).':'A section is a slice of the full seeded paper; it is not required to meet the full-paper demand proportions.')+' Section totals follow the published 2025 benchmark; future paper totals may differ.</p>';
 }
 function renderEAHistory(){
- const h=$('exam-history'),active=eaLocked(),items=state.examHistory.slice(-15).reverse();
+ const h=$('exam-history'),active=eaLocked(),items=state.examHistory.slice().reverse();
  h.innerHTML=items.length?items.map(e=>{
  let score=e.eaCode?eaScore(e,false):null,summary=score?.complete?' · '+score.total+'/'+score.max+' self-marked':score?' · '+score.auto+'/'+score.autoMax+' auto-checked':'';
  return '<div class="history-row ea-history-row"><span class="pill-num">'+escapeHTML(e.eaCode?'EA':'Legacy')+'</span><div class="grow"><strong>'+escapeHTML(e.eaCode||('Paper '+e.paper))+'</strong><small>'+escapeHTML(e.label||'Practice attempt')+' · '+new Date(e.submittedAt||e.startedAt).toLocaleDateString('en-AU')+' · '+(e.answered||0)+'/'+(e.questionIds?.length||0)+' answered'+escapeHTML(summary)+'</small></div><div class="ea-history-actions"><button type="button" class="btn secondary small" data-ea-review="'+escapeHTML(e.id)+'" '+(active?'disabled':'')+'>Review</button>'+(e.eaCode?'<button type="button" class="btn tertiary small" data-ea-recreate="'+escapeHTML(e.eaCode)+'" '+(active?'disabled':'')+'>Recreate</button>':'')+'</div></div>'
@@ -1164,13 +1229,13 @@ function renderExamCurrent(preserve=false){const e=state.activeExam;if(!e){examI
 function submitExam(auto=false){const e=state.activeExam;if(!e)return;if(!eaHydrate(e)){state.activeExam=null;examInWorkspace=false;examReviewRecord=null;save();openScreen('exam');return;}if(!auto){const missing=e.questionIds.filter(id=>!examAnswered(IDMAP.get(id),e.responses[id]||{})).length;if(!confirm(`Submit this practice exam? ${missing} questions are unanswered. You cannot continue writing after submission.`))return;}
  const total=e.questionIds.length,answered=e.questionIds.filter(id=>examAnswered(IDMAP.get(id),e.responses[id]||{})).length;
  const record={...e,answered,submittedAt:Date.now(),status:'submitted',autoSubmitted:auto};
- state.examHistory.push(record);state.examHistory=state.examHistory.slice(-40);state.activeExam=null;save();examReviewRecord=record;examInWorkspace=false;examTick.lastPhase='';openScreen('exam');toast(auto?'Time ended — practice exam submitted':'Practice exam submitted');
+ const historyLimit=Math.max(40,state.examHistory.length);state.examHistory.push(record);state.examHistory=state.examHistory.slice(-historyLimit);state.activeExam=null;save();examReviewRecord=record;examInWorkspace=false;examTick.lastPhase='';openScreen('exam');toast(auto?'Time ended — practice exam submitted':'Practice exam submitted');
 }
 function formatResponse(q,r){if(q.type==='mc')return Number.isInteger(r.option)?String.fromCharCode(65+r.option)+'. '+(q.choices?.[r.option]||''):'(not attempted)';if(q.type==='numeric')return (q.answers||[]).map((a,i)=>a.label+': '+(r.numerics?.[i]??'(blank)')+' '+(a.unit||'')).join('\n')+'\nWorking / written response:\n'+String(r.draft||'(no working supplied)');return String(r.draft||'(no response)')}
 function renderLegacyExamReview(){const e=examReviewRecord;if(!e)return;
  const mc=e.questionIds.map(id=>[IDMAP.get(id),e.responses[id]||{}]).filter(([q])=>q?.type==='mc'&&Number.isInteger(q.correctIndex));
  const mcCorrect=mc.filter(([q,r])=>r.option===q.correctIndex).length;const numerical=e.questionIds.flatMap(id=>numericCheck(IDMAP.get(id)||{},e.responses[id]||{})||[]);
- $('exam-review-summary').innerHTML=`<div class="exam-review-mark">${e.answered} of ${e.questionIds.length} questions answered · Paper ${escapeHTML(e.paper)}${e.assisted?' · Assisted':''}${e.autoSubmitted?' · Time expired':''}</div>${mc.length?`<p><strong>Multiple-choice result: ${mcCorrect}/${mc.length}</strong>. This is only the automatically checked section, not an overall exam score.</p>`:''}<p class="muted">Guides are indicative only. Numerical questions can be checked for their final results; extended writing and multi-part calculations need working and method review or teacher feedback.</p>`;
+ $('exam-review-summary').innerHTML=`<div class="exam-review-mark">${e.answered} of ${e.questionIds.length} questions answered · Paper ${escapeHTML(e.paper)}${e.assisted?' · Assisted':''}${e.autoSubmitted?' · Time expired':''}</div>${mc.length?`<p><strong>Multiple-choice result: ${mcCorrect}/${mc.length}</strong>. This is only the automatically checked section, not an overall exam score.</p>`:''}<p class="muted">This review uses the current question bank. If a question or marking guide changed, view the original result in <a href="Engineering_QCAA_Unit_4_Revision_App_v3_1_Standalone.html" target="_blank" rel="noopener">Unit 4 v3.1</a>. Numerical checks show final values, not marks for working.</p>`;
  if(numerical.length)$('exam-review-summary').insertAdjacentHTML('beforeend','<p><strong>Numerical final values: '+numerical.filter(Boolean).length+'/'+numerical.length+'</strong> correct; this is not an exam mark. Review working and written answers manually.</p>');
  $('exam-review-items').innerHTML=e.questionIds.map((id,i)=>{const q=IDMAP.get(id),r=e.responses[id]||{},n=numericCheck(q||{},r),mc=q?.type==='mc'&&Number.isInteger(q.correctIndex);return `<article class="review-item"><strong>Question ${examNumber(e,i)}: ${escapeHTML(q?.familyTitle||id)}</strong><blockquote>${escapeHTML(q?.question||'')}</blockquote><p><b>Student response:</b> ${escapeHTML(formatResponse(q||{},r))}</p>${mc?`<p><b>MC answer:</b> ${String.fromCharCode(65+q.correctIndex)} — ${escapeHTML(q.choices?.[q.correctIndex]||'')} ${r.option===q.correctIndex?'(correct)':'(review)'}</p>`:''}${n?`<p><b>Numerical check:</b> ${n.filter(Boolean).length}/${n.length} results match the indicative value (method not marked).</p>`:''}<div class="answer-guide"><b>Indicative guide:</b><p>${escapeHTML(q?.guide||'No guide provided')}</p></div></article>`}).join('');
 }
@@ -1680,7 +1745,7 @@ window.EngineeringMastery={skills:AM_SKILLS.map(x=>({...x})),stats:amStatsFrom,r
 
 function openExamAI(){const e=examReviewRecord;if(!e)return;const text=e.questionIds.map((id,i)=>{const q=IDMAP.get(id),r=e.responses[id]||{};return `QUESTION ${i+1}\n${prepareAIPrompt(q,formatResponse(q,r))}`}).join('\n\n========\n\n');openAIText(text)}
 // EVENT WIRING AND FIRST RENDER.
-function init(){setMetadataAndFooter();useBrand();amData();amBind();amBackfillExams();initFilters();refreshProgress();currentQuestion=BANK.find(q=>!isComplexQuestion(q)&&!getProgress(q.id).rating)||BANK.find(q=>!isComplexQuestion(q))||null;practiceSet=currentQuestion?[currentQuestion.id]:[];renderPractice();
+function init(){setMetadataAndFooter();useBrand();carryLegacyOnOpen();const legacy=legacyLocalProgress();if(legacy){$('legacy-progress-help').classList.remove('hidden');$('legacy-progress-carry').classList.remove('hidden');$('legacy-progress-carry').onclick=carryLegacyManually;if(legacy.activeExam?.status==='active')$('legacy-exam-help').classList.remove('hidden')}amData();amBind();amBackfillExams();initFilters();refreshProgress();currentQuestion=BANK.find(q=>!isComplexQuestion(q)&&!getProgress(q.id).rating)||BANK.find(q=>!isComplexQuestion(q))||null;practiceSet=currentQuestion?[currentQuestion.id]:[];renderPractice();
  const filterIds=['filter-topic','filter-section','filter-difficulty','filter-status','filter-marks','filter-type','filter-search'];for(const id of filterIds){$(id).addEventListener(id==='filter-search'?'input':'change',()=>{if(id==='filter-topic')updateDependentFilters();else updateFilterCount();if(currentScreen==='skills')populateGuidedQuestions();if(currentScreen==='complex'){$('complex-bank-count').textContent=practicePool().filter(q=>!getProgress(q.id).rating).length+' unattempted'}})}
  $('clear-filters').onclick=()=>{for(const id of filterIds)$(id).value=id==='filter-status'?'all':'';updateDependentFilters();updateFilterCount();toast('Filters cleared')};
  $('next-unattempted').onclick=nextUnattempted;$('random-question').onclick=randomQ;$('make-five').onclick=makeFive;
